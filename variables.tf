@@ -21,27 +21,36 @@ Optional:
     - region
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     cluster_identifier              = string
     instance_class                  = string
-    region                          = optional(string)
-    promotion_tier                  = optional(number)
-    preferred_maintenance_window    = optional(string)
-    performance_insights_kms_key_id = optional(string)
-    identifier_prefix               = optional(string)
-    identifier                      = optional(string)
-    engine                          = optional(string)
-    enable_performance_insights     = optional(bool)
-    copy_tags_to_snapshot           = optional(bool)
-    certificate_rotation_restart    = optional(string)
-    ca_cert_identifier              = optional(string)
-    availability_zone               = optional(string)
-    auto_minor_version_upgrade      = optional(bool)
     apply_immediately               = optional(bool)
+    auto_minor_version_upgrade      = optional(bool)
+    availability_zone               = optional(string)
+    ca_cert_identifier              = optional(string)
+    certificate_rotation_restart    = optional(string)
+    copy_tags_to_snapshot           = optional(bool)
+    enable_performance_insights     = optional(bool)
+    engine                          = optional(string)
+    identifier                      = optional(string)
+    identifier_prefix               = optional(string)
+    performance_insights_kms_key_id = optional(string)
+    preferred_maintenance_window    = optional(string)
+    promotion_tier                  = optional(number)
+    region                          = optional(string)
     tags                            = optional(map(string))
     tags_all                        = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
